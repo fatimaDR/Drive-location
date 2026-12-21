@@ -1,0 +1,241 @@
+/* Exotic Cars child: WhatsApp booking, homepage sections, info pages, request form.
+   Colours come from the parent's design tokens (--hx-*) with fallbacks. */
+:root{
+	--ecc-ink:#15171C;--ecc-mute:#5B6270;--ecc-line:#E6E8EC;--ecc-bg:#F6F7F9;--ecc-card:#FFFFFF;
+	--ecc-p:var(--hx-primary,#C8964F);--ecc-p-soft:var(--hx-primary-soft,#F8F1E7);
+	--ecc-wa:#1FA855;--ecc-wa-d:#178A45;--ecc-r:18px;--ecc-sh:0 8px 28px rgba(21,23,28,.07);--ecc-sh2:0 18px 40px rgba(21,23,28,.12);
+	--ecc-font:Cairo,"IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif
+}
+.ecc-wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.ecc-home,.ecc-page,.ecc-req,.ecc-phero{font-family:var(--ecc-font);color:var(--ecc-ink)}
+.ecc-home *,.ecc-page *,.ecc-req *{box-sizing:border-box}
+
+/* ---------- Buttons ---------- */
+.ecc-btn,.ecc-wa-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;border-radius:12px;font:700 15px/1.2 var(--ecc-font);text-decoration:none!important;cursor:pointer;border:0;transition:background .2s,transform .15s,box-shadow .2s,color .2s}
+.ecc-btn:active,.ecc-wa-btn:active{transform:translateY(1px)}
+.ecc-btn-p{background:var(--ecc-p);color:#fff!important}
+.ecc-btn-p:hover{filter:brightness(.94);box-shadow:var(--ecc-sh)}
+.ecc-btn-o{background:transparent;color:var(--ecc-ink)!important;box-shadow:inset 0 0 0 1.5px var(--ecc-line)}
+.ecc-btn-o:hover{box-shadow:inset 0 0 0 1.5px var(--ecc-ink)}
+.ecc-wa-btn{background:var(--ecc-wa);color:#fff!important}
+.ecc-wa-btn:hover{background:var(--ecc-wa-d);box-shadow:0 8px 22px rgba(31,168,85,.28)}
+.ecc-wa-btn .ecc-wa-ic{flex:none}
+.ecc-wa-lg{min-height:52px;padding:0 24px;font-size:16px}
+.ecc-btn:focus-visible,.ecc-wa-btn:focus-visible,.ecc-wa-float:focus-visible{outline:3px solid var(--ecc-p);outline-offset:3px}
+.ecc-acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ecc-link{font:700 15px var(--ecc-font);color:var(--ecc-ink);text-decoration:none;white-space:nowrap}
+.ecc-link:hover{color:var(--ecc-p)}
+
+/* Floating button: above the phone tab bar of the parent theme. */
+.ecc-wa-float{position:fixed;inset-inline-end:22px;bottom:22px;z-index:9990;display:flex;align-items:center;gap:10px;height:58px;padding:0 20px 0 16px;border-radius:999px;background:var(--ecc-wa);color:#fff!important;font:700 15px var(--ecc-font);text-decoration:none!important;box-shadow:0 10px 30px rgba(31,168,85,.38);transition:transform .2s,box-shadow .2s}
+.ecc-wa-float:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(31,168,85,.45)}
+.ecc-wa-float .ecc-wa-ic{width:28px;height:28px}
+@media (max-width:767px){
+	.ecc-wa-float{bottom:calc(84px + env(safe-area-inset-bottom,0px));inset-inline-end:14px;width:56px;height:56px;padding:0;justify-content:center}
+	.ecc-wa-float span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
+@media (prefers-reduced-motion:no-preference){.ecc-wa-float{animation:ecc-pop .5s .8s both}}
+@keyframes ecc-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+
+/* Header button. */
+.ogx2-cta.ecc-wa-cta{background:var(--ecc-wa)!important;color:#fff!important;gap:8px;display:inline-flex;align-items:center}
+.ogx2-cta.ecc-wa-cta:hover{background:var(--ecc-wa-d)!important}
+
+/* Toast shown when WhatsApp is not set up yet. */
+.ecc-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10000;max-width:min(92vw,460px);background:var(--ecc-ink);color:#fff;padding:14px 18px;border-radius:14px;font:500 15px/1.5 var(--ecc-font);box-shadow:var(--ecc-sh2)}
+.ecc-toast a{color:#fff;font-weight:700}
+
+/* "To fill in" marker (admins only). */
+.ecc-fill{display:block;margin:10px 0;padding:12px 14px;border:2px dashed #E0A800;border-radius:12px;background:#FFF8E1;color:#7A5B00!important;font:600 14px/1.4 var(--ecc-font);text-decoration:none!important}
+.ecc-fill small{font-weight:400;opacity:.8}
+
+/* ---------- Car cards ---------- */
+.ecc-status{display:inline-flex;align-items:center;gap:7px;margin:2px 0 6px;font:700 13px/1.2 var(--ecc-font);color:#15803D}
+.ecc-status i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px rgba(21,128,61,.15)}
+.ecc-status.is-busy{color:#B45309}
+.ecc-status.is-busy i{box-shadow:0 0 0 3px rgba(180,83,9,.15)}
+.og-specs .ecc-ac svg{width:16px;height:16px}
+.og-specs .ecc-ac.is-no{opacity:.6}
+.ecc-card-wa{padding:0 20px 20px;margin-top:-4px}
+.ecc-card-wa .ecc-wa-btn{width:100%;min-height:44px;font-size:14.5px}
+.og-cars .og-v .og-body{display:flex;flex-direction:column}
+
+/* ---------- Car page ---------- */
+.ogx-cta{display:flex;flex-wrap:wrap;gap:12px}
+.ogx-cta .ogx-rent,.ogx-cta .ecc-wa-btn{flex:1 1 220px}
+.ogx-cta .ecc-wa-btn{min-height:56px;border-radius:14px}
+.ogx-info .ecc-status{margin:4px 0 10px;font-size:14px}
+.ecc-sec h2{display:flex;align-items:center;gap:10px}
+.ecc-sec h2 svg{color:var(--ecc-p)}
+.ecc-prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 6px}
+.ecc-prices div{background:var(--ecc-bg);border-radius:14px;padding:14px 16px}
+.ecc-prices dt{font:600 13px var(--ecc-font);color:var(--ecc-mute)}
+.ecc-prices dd{margin:4px 0 0;font:700 20px/1.3 var(--ecc-font)}
+.ecc-prices dd small{display:block;font:500 12.5px var(--ecc-font);color:#15803D}
+.ecc-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.ecc-info{background:var(--ecc-card);border:1px solid var(--ecc-line);border-radius:var(--ecc-r);padding:18px 20px}
+.ecc-info h3,.ecc-info h2{display:flex;align-items:center;gap:9px;margin:0 0 10px;font:700 17px/1.3 var(--ecc-font)}
+.ecc-info h3 svg{color:var(--ecc-p)}
+.ecc-info ul{margin:0;padding-inline-start:20px;line-height:1.7}
+.ecc-info p{margin:0 0 8px;line-height:1.65;color:#3A404B}
+@media (max-width:700px){.ecc-prices,.ecc-info-grid{grid-template-columns:1fr}}
+
+/* ---------- Homepage ---------- */
+.ecc-hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;padding:72px 0 56px;color:#fff;overflow:hidden;background:#15171C}
+.ecc-hero-bg{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;max-width:none!important}
+.ecc-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,16,.45) 0%,rgba(10,12,16,.25) 40%,rgba(10,12,16,.82) 100%)}
+.ecc-hero-in{position:relative;z-index:1;width:100%}
+.ecc-hero .ecc-eye{color:#F3D9AE}
+.ecc-hero h1{margin:0 0 14px;max-width:780px;font:800 clamp(34px,5.4vw,64px)/1.06 var(--ecc-font);letter-spacing:-.02em;color:#fff}
+.ecc-hero-p{max-width:620px;margin:0 0 26px;font:500 clamp(16px,1.6vw,19px)/1.6 var(--ecc-font);color:rgba(255,255,255,.88)}
+.ecc-search{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;margin-top:30px;padding:14px;border-radius:20px;background:rgba(255,255,255,.96);box-shadow:var(--ecc-sh2);color:var(--ecc-ink);max-width:980px}
+.ecc-search:not(:has(select)){grid-template-columns:repeat(2,minmax(0,1fr)) auto}
+.ecc-sf{display:flex;flex-direction:column;gap:5px;font:700 12.5px var(--ecc-font);color:var(--ecc-mute);text-transform:uppercase;letter-spacing:.04em}
+.ecc-sf input,.ecc-sf select{height:48px;border:1.5px solid var(--ecc-line);border-radius:12px;padding:0 12px;font:600 15px var(--ecc-font);color:var(--ecc-ink);background:#fff;text-transform:none;letter-spacing:0;width:100%}
+.ecc-sf input:focus,.ecc-sf select:focus{outline:none;border-color:var(--ecc-p);box-shadow:0 0 0 3px var(--ecc-p-soft)}
+.ecc-search .ecc-btn{height:48px;padding:0 26px}
+@media (max-width:900px){.ecc-search,.ecc-search:not(:has(select)){grid-template-columns:1fr 1fr}.ecc-search .ecc-sf:first-child:has(select){grid-column:1/-1}.ecc-search .ecc-btn{grid-column:1/-1}}
+@media (max-width:767px){.ecc-hero{min-height:auto;padding:120px 0 34px}.ecc-hero .ecc-acts>*{flex:1 1 100%}}
+
+.ecc-sec2{padding:72px 0}
+.ecc-sec2:nth-of-type(even){background:var(--ecc-bg)}
+.ecc-sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+.ecc-sh h2,.ecc-h2{margin:0;font:800 clamp(26px,3vw,38px)/1.15 var(--ecc-font);letter-spacing:-.015em;color:var(--ecc-ink)}
+.ecc-h2{margin:44px 0 18px}
+.ecc-eye{margin:0 0 8px;font:700 13px var(--ecc-font);letter-spacing:.12em;text-transform:uppercase;color:var(--ecc-p)}
+@media (max-width:767px){.ecc-sec2{padding:48px 0}.ecc-sh{flex-wrap:wrap;margin-bottom:20px}}
+
+.ecc-cats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.ecc-cats a{display:flex;flex-direction:column;background:var(--ecc-card);border-radius:var(--ecc-r);overflow:hidden;box-shadow:var(--ecc-sh);text-decoration:none;color:var(--ecc-ink);transition:transform .2s,box-shadow .2s}
+.ecc-cats a:hover{transform:translateY(-3px);box-shadow:var(--ecc-sh2)}
+.ecc-cat-img{aspect-ratio:16/10;background:var(--ecc-bg);overflow:hidden}
+.ecc-cat-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.ecc-cats a:hover .ecc-cat-img img{transform:scale(1.04)}
+.ecc-cat-t{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-family:var(--ecc-font)}
+.ecc-cat-t b{font-size:17px}
+.ecc-cat-t small{color:var(--ecc-mute);font-size:14px}
+
+.ecc-why{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.ecc-why li{background:var(--ecc-card);border:1px solid var(--ecc-line);border-radius:var(--ecc-r);padding:24px}
+.ecc-why h3{margin:14px 0 6px;font:700 18px/1.3 var(--ecc-font)}
+.ecc-why p{margin:0;color:var(--ecc-mute);line-height:1.6}
+.ecc-why-ic{display:inline-flex;width:44px;height:44px;border-radius:12px;align-items:center;justify-content:center;background:var(--ecc-p-soft);color:var(--ecc-p)}
+#ecc-how .ecc-why{counter-reset:s}
+#ecc-how .ecc-why-ic{display:none}
+#ecc-how .ecc-why li::before{counter-increment:s;content:counter(s);display:inline-flex;width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;background:var(--ecc-ink);color:#fff;font:800 17px var(--ecc-font)}
+
+.ecc-promos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.ecc-promo{display:flex;flex-direction:column;background:var(--ecc-card);border-radius:var(--ecc-r);overflow:hidden;box-shadow:var(--ecc-sh)}
+.ecc-promo-img{aspect-ratio:16/9;overflow:hidden}
+.ecc-promo-img img{width:100%;height:100%;object-fit:cover}
+.ecc-promo-b{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ecc-promo-b h3{margin:4px 0;font:800 20px/1.3 var(--ecc-font)}
+.ecc-promo-b p{margin:0;color:#3A404B;line-height:1.6}
+.ecc-promo-b .ecc-acts{margin-top:auto;padding-top:12px}
+.ecc-badge{align-self:flex-start;background:#FDECEC;color:#B42318;border-radius:999px;padding:4px 12px;font:800 13px var(--ecc-font)}
+
+.ecc-reviews{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.ecc-reviews figure{margin:0;height:100%;background:var(--ecc-card);border-radius:var(--ecc-r);padding:22px;box-shadow:var(--ecc-sh)}
+.ecc-stars{margin:0 0 8px;color:#F5A524;letter-spacing:2px}
+.ecc-stars span{color:#D9DCE1}
+.ecc-reviews blockquote{margin:0 0 12px;line-height:1.65;color:#3A404B}
+.ecc-reviews figcaption{font-size:14px;color:var(--ecc-mute)}
+.ecc-reviews figcaption b{color:var(--ecc-ink)}
+
+.ecc-faq{display:grid;gap:10px;max-width:880px}
+.ecc-faq details{background:var(--ecc-card);border:1px solid var(--ecc-line);border-radius:14px;padding:0 20px}
+.ecc-faq summary{cursor:pointer;list-style:none;padding:18px 28px 18px 0;position:relative;font:700 16.5px/1.4 var(--ecc-font)}
+.ecc-faq summary::-webkit-details-marker{display:none}
+.ecc-faq summary::after{content:"+";position:absolute;inset-inline-end:0;top:14px;font:400 26px/1 var(--ecc-font);color:var(--ecc-p);transition:transform .2s}
+.ecc-faq details[open] summary::after{transform:rotate(45deg)}
+.ecc-faq-a{padding:0 0 18px;line-height:1.7;color:#3A404B}
+.ecc-faq-a p{margin:0 0 8px}
+
+.ecc-contact-card{background:var(--ecc-card);border-radius:var(--ecc-r);box-shadow:var(--ecc-sh);padding:26px;max-width:880px}
+.ecc-contact-card dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:0 0 22px}
+.ecc-contact-card dt{font:700 12.5px var(--ecc-font);text-transform:uppercase;letter-spacing:.06em;color:var(--ecc-mute);margin-bottom:4px}
+.ecc-contact-card dd{margin:0;font:600 16px/1.55 var(--ecc-font)}
+.ecc-contact-card a{color:var(--ecc-ink)}
+
+/* ---------- Footer strip ---------- */
+.ecc-fstrip{background:#0F1115;color:#fff;font-family:var(--ecc-font)}
+.ecc-fstrip-in{max-width:1240px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
+.ecc-fstrip-t{display:flex;flex-direction:column;gap:2px;flex:1 1 260px}
+.ecc-fstrip-t strong{font-size:19px}
+.ecc-fstrip-t span{color:rgba(255,255,255,.7)}
+.ecc-fstrip-c{display:flex;flex-wrap:wrap;gap:10px 22px;flex-basis:100%}
+.ecc-fstrip-c a,.ecc-fstrip-c>span{color:#fff;text-decoration:none;font-weight:600}
+.ecc-fstrip .ecc-k{color:rgba(255,255,255,.55);font-weight:500;margin-inline-end:4px}
+
+/* ---------- Info pages ---------- */
+.ecc-phero{padding:48px 0 34px;background:linear-gradient(180deg,#15171C,#262A33);color:#fff}
+.ecc-phero h1{margin:0 0 8px;font:800 clamp(32px,4.4vw,52px)/1.1 var(--ecc-font);color:#fff}
+.ecc-phero p{margin:0;max-width:640px;color:rgba(255,255,255,.8);font-size:18px;line-height:1.6}
+.ecc-page{padding-top:40px;padding-bottom:72px}
+.ecc-prose{max-width:760px;font-size:17px;line-height:1.75;color:#3A404B}
+.ecc-cta-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:40px;padding:24px 26px;border-radius:var(--ecc-r);background:var(--ecc-p-soft)}
+.ecc-cta-box b{font-size:19px}
+.ecc-cta-box p{margin:2px 0 0;color:var(--ecc-mute)}
+.ecc-small{font-size:13.5px;color:var(--ecc-mute);line-height:1.5}
+
+/* ---------- Request form ---------- */
+.ecc-req{max-width:820px;margin:0 auto;padding:24px 0 56px}
+.ecc-req-head h2{margin:0 0 8px;font:800 clamp(26px,3vw,36px)/1.15 var(--ecc-font)}
+.ecc-req-head p{margin:0 0 22px;color:var(--ecc-mute);line-height:1.6;font-size:16.5px}
+.ecc-req-form{background:var(--ecc-card);border-radius:22px;box-shadow:var(--ecc-sh);padding:28px}
+.ecc-req fieldset{border:0;margin:0 0 10px;padding:0}
+.ecc-req legend{font:800 13px var(--ecc-font);text-transform:uppercase;letter-spacing:.08em;color:var(--ecc-p);margin-bottom:12px;padding:0}
+.ecc-row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.ecc-f{margin:0 0 16px;display:flex;flex-direction:column;gap:6px}
+.ecc-f label{font:700 14.5px var(--ecc-font)}
+.ecc-f label b{color:#B42318}
+.ecc-f input,.ecc-f select,.ecc-f textarea{width:100%;min-height:50px;border:1.5px solid var(--ecc-line);border-radius:12px;padding:10px 14px;font:500 16px var(--ecc-font);color:var(--ecc-ink);background:#fff;transition:border-color .15s,box-shadow .15s}
+.ecc-f textarea{min-height:96px;resize:vertical}
+.ecc-f input:focus,.ecc-f select:focus,.ecc-f textarea:focus{outline:none;border-color:var(--ecc-p);box-shadow:0 0 0 3px var(--ecc-p-soft)}
+.ecc-f [aria-invalid="true"]{border-color:#D92D20;box-shadow:0 0 0 3px #FEE4E2}
+.ecc-err{color:#B42318;font:600 13.5px var(--ecc-font)}
+.ecc-submit{width:100%;min-height:56px;font-size:17px;margin-top:6px}
+.ecc-note{padding:14px 16px;border-radius:12px;margin:0 0 16px;font:500 15px/1.5 var(--ecc-font)}
+.ecc-note.is-ok{background:#ECFDF3;color:#067647}
+.ecc-note.is-err{background:#FEF3F2;color:#B42318}
+.ecc-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:640px){.ecc-row{grid-template-columns:1fr}.ecc-req-form{padding:20px;border-radius:18px}}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+	.ecc-js .ecc-sec2 .ecc-wrap{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+	.ecc-js .ecc-sec2.is-in .ecc-wrap{opacity:1;transform:none}
+}
+
+/* Header over the photo (home, About, Contact): leave room for it. */
+.ecc-overlay .ecc-hero{padding-top:150px}
+.ecc-overlay .ecc-phero{padding-top:140px}
+@media (max-width:767px){.ecc-overlay .ecc-hero{padding-top:120px}.ecc-overlay .ecc-phero{padding-top:110px}}
+
+/* ---------- Fixes after the visual check ---------- */
+/* Grid columns may shrink below their content (date inputs have a large built-in width on phones). */
+.ecc-search,.ecc-search:not(:has(select)){grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+.ecc-search:not(:has(select)){grid-template-columns:repeat(2,minmax(0,1fr)) auto}
+@media (max-width:900px){.ecc-search,.ecc-search:not(:has(select)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ecc-sf,.ecc-sf input,.ecc-sf select,.ecc-f,.ecc-f input,.ecc-f select{min-width:0;max-width:100%}
+.ecc-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.ecc-row{grid-template-columns:minmax(0,1fr)}}
+.ecc-home,.ecc-phero{overflow-x:clip}
+.ecc-hero h1,.ecc-sh h2{overflow-wrap:anywhere}
+/* Hero: the main button must stand out on the dark photo. */
+.ecc-hero .ecc-acts .ecc-btn-p{background:#fff;color:#15171C!important}
+.ecc-hero .ecc-acts .ecc-btn-p:hover{background:#F1F2F4}
+.ecc-search .ecc-btn-p{background:#15171C;color:#fff!important}
+/* Card: WhatsApp button as wide as "View details". */
+.ecc-card-wa{padding:0;margin-top:10px}
+
+/* Car page on phones: the parent's sticky "Reserve / WhatsApp" bar is already there, no floating button on top of it. */
+@media (max-width:900px){.og-car-page .ecc-wa-float{display:none}}
+
+/* Header and menu WhatsApp buttons in WhatsApp green: matches the parent's "og-theme-buttons" selectors (html body ...!important). */
+html body .ogx2-c a.ogx2-cta.ecc-wa-cta,html body .ogx2-acts a.ogx2-cta.ecc-wa-cta,html body .ogx2-drawer .ogx2-dfoot a.ogx2-cta.ecc-wa-cta,html body .ogx2-dfoot a.ogx2-cta-full.ecc-wa-cta{background:var(--ecc-wa)!important;color:#fff!important;gap:8px}
+html body .ogx2-c a.ogx2-cta.ecc-wa-cta:hover,html body .ogx2-acts a.ogx2-cta.ecc-wa-cta:hover,html body .ogx2-drawer .ogx2-dfoot a.ogx2-cta.ecc-wa-cta:hover,html body .ogx2-dfoot a.ogx2-cta-full.ecc-wa-cta:hover{background:var(--ecc-wa-d)!important}
+
+/* Room under the footer so the floating WhatsApp button never covers the last footer links. */
+.ogfb{padding-bottom:84px}
+@media (max-width:767px){.ogfb{padding-bottom:0}}
